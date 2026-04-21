@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ab30e4414d0d274bb6bdcce50f582ffc {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <h3 align="center">随机派单路线</h3>
+    
+            <div class="folium-map" id="map_ab30e4414d0d274bb6bdcce50f582ffc" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ab30e4414d0d274bb6bdcce50f582ffc = L.map(
+                "map_ab30e4414d0d274bb6bdcce50f582ffc",
+                {
+                    center: [35.944, 120.168],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c6510918a355d4ccb732b5a701b5805d = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c6510918a355d4ccb732b5a701b5805d.addTo(map_ab30e4414d0d274bb6bdcce50f582ffc);
+        
+    
+            var marker_c7908941f9fc10f91b4cc1692f4a7a75 = L.marker(
+                [35.944, 120.168],
+                {
+}
+            ).addTo(map_ab30e4414d0d274bb6bdcce50f582ffc);
+        
+    
+            var icon_bd3bc24bbd7b755fad4bfa6e959e027c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7c82f6965cd828e71baf8e52d79b6289 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_40033ee1ca8da2ba1bd5e19b65cb4414 = $(`<div id="html_40033ee1ca8da2ba1bd5e19b65cb4414" style="width: 100.0%; height: 100.0%;">司机当前位置</div>`)[0];
+                popup_7c82f6965cd828e71baf8e52d79b6289.setContent(html_40033ee1ca8da2ba1bd5e19b65cb4414);
+            
+        
+
+        marker_c7908941f9fc10f91b4cc1692f4a7a75.bindPopup(popup_7c82f6965cd828e71baf8e52d79b6289)
+        ;
+
+        
+    
+    
+                marker_c7908941f9fc10f91b4cc1692f4a7a75.setIcon(icon_bd3bc24bbd7b755fad4bfa6e959e027c);
+            
+    
+            var marker_0ff6b7f3073170bf723c9ea84cb68758 = L.marker(
+                [35.954, 120.234],
+                {
+}
+            ).addTo(map_ab30e4414d0d274bb6bdcce50f582ffc);
+        
+    
+            var icon_af6a4510d1fb53e8712d3291449f010a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e169839855046068de79654235f527c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f8a6ff843ea01a3bdc9fe5661651e96d = $(`<div id="html_f8a6ff843ea01a3bdc9fe5661651e96d" style="width: 100.0%; height: 100.0%;">家</div>`)[0];
+                popup_e169839855046068de79654235f527c1.setContent(html_f8a6ff843ea01a3bdc9fe5661651e96d);
+            
+        
+
+        marker_0ff6b7f3073170bf723c9ea84cb68758.bindPopup(popup_e169839855046068de79654235f527c1)
+        ;
+
+        
+    
+    
+                marker_0ff6b7f3073170bf723c9ea84cb68758.setIcon(icon_af6a4510d1fb53e8712d3291449f010a);
+            
+    
+            var marker_a26f83f9da5cda1b4f7414d86e39b35f = L.marker(
+                [35.9066544230814, 120.14085936425666],
+                {
+}
+            ).addTo(map_ab30e4414d0d274bb6bdcce50f582ffc);
+        
+    
+            var icon_f150332204c0501f74da23c9d14ec08a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_095f606db6bb05f3f792f67eb0534491 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cfa0175bd44edcc44743438a9ceb9928 = $(`<div id="html_cfa0175bd44edcc44743438a9ceb9928" style="width: 100.0%; height: 100.0%;">乘客起点 (订单89)</div>`)[0];
+                popup_095f606db6bb05f3f792f67eb0534491.setContent(html_cfa0175bd44edcc44743438a9ceb9928);
+            
+        
+
+        marker_a26f83f9da5cda1b4f7414d86e39b35f.bindPopup(popup_095f606db6bb05f3f792f67eb0534491)
+        ;
+
+        
+    
+    
+                marker_a26f83f9da5cda1b4f7414d86e39b35f.setIcon(icon_f150332204c0501f74da23c9d14ec08a);
+            
+    
+            var marker_b611500c8809568876013796e6de0fa0 = L.marker(
+                [35.81618766478946, 120.127271249811],
+                {
+}
+            ).addTo(map_ab30e4414d0d274bb6bdcce50f582ffc);
+        
+    
+            var icon_fd437134646e8ec1bc59b8d1ce52297d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7d3318911dfc1a0c76ef3a752a871bac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4b17e1f8c79ca46a968e038369b0bcdc = $(`<div id="html_4b17e1f8c79ca46a968e038369b0bcdc" style="width: 100.0%; height: 100.0%;">乘客终点</div>`)[0];
+                popup_7d3318911dfc1a0c76ef3a752a871bac.setContent(html_4b17e1f8c79ca46a968e038369b0bcdc);
+            
+        
+
+        marker_b611500c8809568876013796e6de0fa0.bindPopup(popup_7d3318911dfc1a0c76ef3a752a871bac)
+        ;
+
+        
+    
+    
+                marker_b611500c8809568876013796e6de0fa0.setIcon(icon_fd437134646e8ec1bc59b8d1ce52297d);
+            
+    
+            var poly_line_0ad4418bfa41b3920cf27a5280c7117a = L.polyline(
+                [[35.944, 120.168], [35.9066544230814, 120.14085936425666], [35.81618766478946, 120.127271249811], [35.954, 120.234]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_ab30e4414d0d274bb6bdcce50f582ffc);
+        
+</script>
+</html>

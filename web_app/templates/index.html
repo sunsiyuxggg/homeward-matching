@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>顺路回家 - 网约车司机订单匹配</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 20px auto; padding: 20px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: inline-block; width: 120px; }
+        input { width: 200px; padding: 5px; }
+        button { padding: 8px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result-area { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+        .table-area { flex: 1; min-width: 300px; }
+        .map-area { flex: 1; min-width: 400px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background: #f2f2f2; }
+        .comparison { margin-top: 20px; }
+        #map { height: 400px; width: 100%; }
+    </style>
+</head>
+<body>
+    <h2>🚗 顺路回家 - 网约车司机订单匹配系统</h2>
+    <div class="input-group">
+        <label>司机当前位置 纬度:</label>
+        <input type="text" id="driver_lat" value="35.944">
+        <label>经度:</label>
+        <input type="text" id="driver_lng" value="120.168">
+    </div>
+    <div class="input-group">
+        <label>家庭地址 纬度:</label>
+        <input type="text" id="home_lat" value="35.954">
+        <label>经度:</label>
+        <input type="text" id="home_lng" value="120.234">
+    </div>
+    <button onclick="getRecommendation()">开始推荐</button>
+
+    <div class="result-area" id="result" style="display:none;">
+        <div class="table-area">
+            <h3>📋 推荐订单 Top5</h3>
+            <table id="top5-table">
+                <thead><tr><th>排名</th><th>订单号</th><th>收入(元)</th><th>绕路系数</th><th>总里程(km)</th><th>得分</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <div class="comparison">
+                <h3>⚖️ 对比实验</h3>
+                <table id="comparison-table">
+                    <thead><tr><th>策略</th><th>收入(元)</th><th>绕路系数</th><th>得分</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="map-area">
+            <h3>🗺️ 最优路线</h3>
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <script>
+        let mapInstance = null;
+        function getRecommendation() {
+            const driver_lat = parseFloat(document.getElementById('driver_lat').value);
+            const driver_lng = parseFloat(document.getElementById('driver_lng').value);
+            const home_lat = parseFloat(document.getElementById('home_lat').value);
+            const home_lng = parseFloat(document.getElementById('home_lng').value);
+
+            fetch('/recommend', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ driver_lat, driver_lng, home_lat, home_lng })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // 显示结果区域
+                document.getElementById('result').style.display = 'flex';
+                // 填充Top5表格
+                const tbody = document.querySelector('#top5-table tbody');
+                tbody.innerHTML = '';
+                data.top5.forEach((order, idx) => {
+                    const row = `<tr>
+                        <td>${idx+1}</td>
+                        <td>${order.order_id}</td>
+                        <td>${order.income}</td>
+                        <td>${order.detour_ratio}</td>
+                        <td>${order.total_km}</td>
+                        <td>${order.score}</td>
+                    </tr>`;
+                    tbody.insertAdjacentHTML('beforeend', row);
+                });
+                // 对比表格
+                const compBody = document.querySelector('#comparison-table tbody');
+                compBody.innerHTML = `
+                    <tr><td>随机派单</td><td>${data.comparison.random.income}</td><td>${data.comparison.random.detour}</td><td>${data.comparison.random.score}</td></tr>
+                    <tr><td>只看收入派单</td><td>${data.comparison.max_income.income}</td><td>${data.comparison.max_income.detour}</td><td>${data.comparison.max_income.score}</td></tr>
+                    <tr><td><strong>我们的算法</strong></td><td><strong>${data.comparison.our.income}</strong></td><td><strong>${data.comparison.our.detour}</strong></td><td><strong>${data.comparison.our.score}</strong></td></tr>
+                `;
+                // 绘制地图
+                if (mapInstance) mapInstance.remove();
+                mapInstance = L.map('map').setView([data.driver_current[0], data.driver_current[1]], 13);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(mapInstance);
+                // 标记点
+                L.marker(data.driver_current).bindPopup('司机当前位置').addTo(mapInstance);
+                L.marker(data.home_address).bindPopup('家').addTo(mapInstance);
+                L.marker(data.route_coords[1]).bindPopup('乘客起点').addTo(mapInstance);
+                L.marker(data.route_coords[2]).bindPopup('乘客终点').addTo(mapInstance);
+                // 路线
+                const polyline = L.polyline(data.route_coords, { color: 'purple', weight: 5 }).addTo(mapInstance);
+                mapInstance.fitBounds(polyline.getBounds());
+            });
+        }
+    </script>
+</body>
+</html>
